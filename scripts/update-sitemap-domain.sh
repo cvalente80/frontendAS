@@ -4,10 +4,18 @@ set -euo pipefail
 SITEMAP_FILE="${1:-dist/sitemap.xml}"
 ROBOTS_FILE="${2:-dist/robots.txt}"
 SITE_URL="${SITE_URL:-}"
+CUSTOM_DOMAIN="${CUSTOM_DOMAIN:-}"
 
 if [ -z "$SITE_URL" ]; then
-  echo "SITE_URL not set; skipping sitemap update"
-  exit 0
+  if [ -z "$CUSTOM_DOMAIN" ]; then
+    echo "SITE_URL or CUSTOM_DOMAIN must be set" >&2
+    exit 1
+  fi
+
+  case "$CUSTOM_DOMAIN" in
+    http://*|https://*) SITE_URL="$CUSTOM_DOMAIN" ;;
+    *) SITE_URL="https://$CUSTOM_DOMAIN" ;;
+  esac
 fi
 
 # Remove trailing slash from SITE_URL to avoid double slashes

@@ -60,6 +60,7 @@ jobs:
       - name: Update sitemap and robots domain
         env:
           SITE_URL: ${{ vars.SITE_URL }}
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
         run: |
           chmod +x scripts/update-sitemap-domain.sh
           ./scripts/update-sitemap-domain.sh dist/sitemap.xml dist/robots.txt
