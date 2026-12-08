@@ -216,12 +216,7 @@ export default function Seo({ title, description, image, canonicalPath, noIndex,
           "@type": "WebSite",
           name: brandName,
           url: base,
-          inLanguage: lang === 'en' ? 'en-GB' : 'pt-PT',
-          potentialAction: {
-            "@type": "SearchAction",
-            target: `${base}/?q={search_term_string}`,
-            "query-input": "required name=search_term_string"
-          }
+          inLanguage: lang === 'en' ? 'en-GB' : 'pt-PT'
         }
       );
     }
